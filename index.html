@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qissa Films — Cinematic Wedding Films in Pakistan</title>
+<meta name="description" content="Qissa Films makes wedding films that feel like movies: pre-production, storytelling and creative direction for couples across Pakistan. Book on WhatsApp.">
+<meta name="theme-color" content="#C8281E">
+<link rel="canonical" href="https://qissafilms.github.io/">
+
+<!-- Share preview (WhatsApp / Instagram / Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Qissa Films">
+<meta property="og:title" content="Qissa Films — Your wedding. The motion picture.">
+<meta property="og:description" content="Cinematic wedding films with pre-production, storytelling and creative direction. Love stories, told differently.">
+<meta property="og:url" content="https://qissafilms.github.io/">
+<meta property="og:image" content="https://qissafilms.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Qissa Films — Your wedding. The motion picture.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+<!-- Urdu Nastaliq, subset to just the three letters of قصہ -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap&text=%D9%82%D8%B5%DB%81">
+
+<link rel="preload" as="image" href="assets/img/still-1.webp" imagesrcset="assets/img/still-1-sm.webp 900w, assets/img/still-1.webp 1800w" imagesizes="100vw">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ PRELOADER — film countdown leader ============ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__frame">
+    <div class="loader__sweep"></div>
+    <svg class="loader__rings" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="76"/><line x1="0" y1="100" x2="200" y2="100"/><line x1="100" y1="0" x2="100" y2="200"/></svg>
+    <span class="loader__num">3</span>
+  </div>
+  <p class="loader__caption">Qissa Films presents</p>
+</div>
+
+<!-- ============ GLOBAL LAYERS ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="bars" aria-hidden="true"><span class="bars__top"></span><span class="bars__bottom"></span></div>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__circle"></span><span class="cursor__label"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#top" class="nav__logo" aria-label="Qissa Films, back to the opening scene">
+    <span class="nav__urdu" lang="ur" dir="rtl">قصہ</span>
+    <span class="nav__word">Qissa Films</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#films">Films</a>
+    <a href="#story">Story</a>
+    <a href="#packages">Packages</a>
+  </nav>
+  <a class="btn btn--red btn--sm nav__cta" data-wa="general" data-cursor="book" href="https://wa.me/923111014486" target="_blank" rel="noopener">Book on WhatsApp</a>
+  <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span class="sr-only">Menu</span>
+  </button>
+</header>
+
+<div class="menu" id="menu">
+  <p class="label label--light">Programme</p>
+  <a href="#films">Films</a>
+  <a href="#story">Our story</a>
+  <a href="#packages">Packages</a>
+  <a href="#book">Book a date</a>
+  <a class="btn btn--ivory" data-wa="general" href="https://wa.me/923111014486" target="_blank" rel="noopener">Book on WhatsApp</a>
+</div>
+
+<main id="main">
+
+  <!-- ============ 02 HERO — SCENE 1: THE CURTAIN RISES ============ -->
+  <section class="hero" id="top" data-bg="dark">
+    <div class="hero__stage">
+      <img class="hero__img"
+           src="assets/img/still-1.webp"
+           srcset="assets/img/still-1-sm.webp 900w, assets/img/still-1.webp 1800w"
+           sizes="100vw" width="1800" height="1013" fetchpriority="high"
+           alt="Arbaz and Rumesa holding hands, perfectly centred against a wall of green, a still from their Qissa wedding film.">
+      <div class="hero__shade"></div>
+    </div>
+
+    <canvas class="hero__curtain" aria-hidden="true"></canvas>
+
+    <div class="hero__card" aria-hidden="true">
+      <div class="titlecard titlecard--paper">
+        <span class="titlecard__small">Qissa Films</span>
+        <span class="titlecard__big">presents</span>
+      </div>
+      <span class="hero__hint">Scroll to raise the curtain</span>
+    </div>
+
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow">A Qissa Films Production <i>·</i> Wedding Films <i>·</i> Pakistan</p>
+      <h1 class="hero__title" data-split>
+        <span class="line">Your wedding.</span>
+        <span class="line"><em>The motion picture.</em></span>
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__sub">Pre-production, storytelling and creative direction, so your wedding plays like a film, not a highlight reel.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--red magnetic" data-wa="general" data-cursor="book" href="https://wa.me/923111014486" target="_blank" rel="noopener">
+            Book your premiere
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#films">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            Watch the reel
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 STATS STRIP ============ -->
+  <section class="stats" aria-label="Qissa Films in numbers" data-bg="dark">
+    <div class="stats__track">
+      <ul class="stats__list">
+        <li><b data-count="1">1</b><span>team: photo &amp; film, one vision</span></li>
+        <li><b data-count="3-5">3–5</b><span>minute feature film</span></li>
+        <li><b data-count="100" data-suffix="%">100%</b><span>edited &amp; colour-graded in-house</span></li>
+        <li><b data-count="24">24</b><span>frames per second of you two</span></li>
+        <li><b>∞</b><span>rewatches, the only stat that matters</span></li>
+      </ul>
+      <ul class="stats__list" aria-hidden="true">
+        <li><b data-count="1">1</b><span>team: photo &amp; film, one vision</span></li>
+        <li><b data-count="3-5">3–5</b><span>minute feature film</span></li>
+        <li><b data-count="100" data-suffix="%">100%</b><span>edited &amp; colour-graded in-house</span></li>
+        <li><b data-count="24">24</b><span>frames per second of you two</span></li>
+        <li><b>∞</b><span>rewatches, the only stat that matters</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 04 MISSION ============ -->
+  <section class="mission" id="mission" data-bg="light">
+    <span class="mission__urdu" lang="ur" dir="rtl" aria-hidden="true">قصہ</span>
+    <div class="mission__inner">
+      <p class="label" data-reveal>Act I <i>·</i> The idea</p>
+      <h2 class="manifesto" data-words>Most wedding videos record what happened. We tell the story of what it <em>felt</em> like.</h2>
+
+      <div class="definition" data-reveal>
+        <p class="definition__word">qis·sa <span lang="ur" dir="rtl">قصہ</span></p>
+        <p class="definition__pos">noun · Urdu</p>
+        <ol>
+          <li>a story; a tale.</li>
+          <li>the kind worth retelling. Once told in the storytellers' bazaar of Peshawar, now told at twenty-four frames per second.</li>
+        </ol>
+      </div>
+
+      <p class="mission__line" data-reveal>Our mission: to make your wedding feel like a movie.</p>
+    </div>
+  </section>
+
+  <!-- ============ ACT II DIVIDER ============ -->
+  <section class="act act--mustard" aria-label="Act two: the craft" data-bg="light">
+    <div class="act__wipe" aria-hidden="true"></div>
+    <div class="titlecard titlecard--act">
+      <span class="titlecard__small">Act II</span>
+      <span class="titlecard__big" data-split>The Craft</span>
+    </div>
+  </section>
+
+  <!-- ============ 05 THREE PILLARS ============ -->
+  <section class="pillars" id="craft" data-bg="light">
+    <header class="section-head">
+      <p class="label" data-reveal>How a qissa is made</p>
+      <h2 class="h2" data-split>Three acts, <em>before the first take.</em></h2>
+    </header>
+
+    <div class="pillars__stack">
+      <!-- Pillar 01 -->
+      <article class="pillar pillar--mustard" style="--i:0">
+        <div class="pillar__text">
+          <p class="pillar__scene">Scene 01 · Before the day</p>
+          <h3>Pre-Production</h3>
+          <p>Before the day, we plan your film the way a director would: mood boards, colour palettes, locations and a shot list built around the two of you.</p>
+        </div>
+        <div class="pillar__art" aria-hidden="true">
+          <svg viewBox="0 0 400 360" class="art art--clap">
+            <defs><clipPath id="barClip"><rect x="80" y="122" width="240" height="30"/></clipPath><clipPath id="armClip"><rect x="80" y="88" width="240" height="30"/></clipPath></defs>
+            <g stroke="#14100D" stroke-width="4" stroke-linejoin="round">
+              <rect x="80" y="152" width="240" height="172" fill="#F5EDE0"/>
+              <rect x="80" y="122" width="240" height="30" fill="#14100D"/>
+              <g clip-path="url(#barClip)" fill="#F5EDE0" stroke="none">
+                <polygon points="92,122 116,122 140,152 116,152"/><polygon points="140,122 164,122 188,152 164,152"/><polygon points="188,122 212,122 236,152 212,152"/><polygon points="236,122 260,122 284,152 260,152"/><polygon points="284,122 308,122 332,152 308,152"/>
+              </g>
+              <g class="clap-arm" transform="rotate(-16 80 118)">
+                <rect x="80" y="88" width="240" height="30" fill="#14100D"/>
+                <g clip-path="url(#armClip)" fill="#F5EDE0" stroke="none">
+                  <polygon points="116,88 140,88 116,118 92,118"/><polygon points="164,88 188,88 164,118 140,118"/><polygon points="212,88 236,88 212,118 188,118"/><polygon points="260,88 284,88 260,118 236,118"/><polygon points="308,88 332,88 308,118 284,118"/>
+                </g>
+              </g>
+              <line x1="80" y1="208" x2="320" y2="208"/><line x1="200" y1="208" x2="200" y2="266"/><line x1="80" y1="266" x2="320" y2="266"/>
+              <circle cx="80" cy="120" r="6" fill="#C8281E"/>
+            </g>
+            <g fill="#14100D" text-anchor="middle">
+              <text x="200" y="188" font-family="Jost, sans-serif" font-weight="600" font-size="17" letter-spacing="5">QISSA FILMS</text>
+              <text x="140" y="228" font-family="Jost, sans-serif" font-weight="500" font-size="10" letter-spacing="3">SCENE</text>
+              <text x="260" y="228" font-family="Jost, sans-serif" font-weight="500" font-size="10" letter-spacing="3">TAKE</text>
+              <text x="140" y="256" font-family="Instrument Serif, serif" font-size="26">01</text>
+              <text x="260" y="256" font-family="Instrument Serif, serif" font-size="26">1</text>
+              <text x="200" y="288" font-family="Jost, sans-serif" font-weight="500" font-size="10" letter-spacing="3">STARRING</text>
+              <text x="200" y="314" font-family="Instrument Serif, serif" font-style="italic" font-size="24" fill="#C8281E">You Two</text>
+            </g>
+          </svg>
+        </div>
+        <span class="pillar__num" aria-hidden="true">01</span>
+      </article>
+
+      <!-- Pillar 02 -->
+      <article class="pillar pillar--blush" style="--i:1">
+        <div class="pillar__text">
+          <p class="pillar__scene">Scene 02 · Finding the story</p>
+          <h3>Storytelling</h3>
+          <p>We find the story only you two have: how you met, the inside jokes, the quirks. Then we build the film around it, with a beginning, a middle and an ending.</p>
+        </div>
+        <div class="pillar__art" aria-hidden="true">
+          <svg viewBox="0 0 400 360" class="art art--chairs">
+            <path d="M150 128 H250 L336 332 H64 Z" fill="#F5EDE0" opacity=".38" class="lamp-light"/>
+            <g class="lamp">
+              <line x1="200" y1="0" x2="200" y2="90" stroke="#14100D" stroke-width="3"/>
+              <path d="M174 90 H226 L250 128 H150 Z" fill="#C8281E" stroke="#14100D" stroke-width="4" stroke-linejoin="round"/>
+              <ellipse cx="200" cy="131" rx="11" ry="5" fill="#F5EDE0" stroke="#14100D" stroke-width="2"/>
+            </g>
+            <line x1="28" y1="332" x2="372" y2="332" stroke="#14100D" stroke-width="4" stroke-linecap="round"/>
+            <g stroke="#14100D" stroke-width="3" stroke-linejoin="round">
+              <rect x="164" y="250" width="72" height="9" fill="#6E3B22"/>
+              <rect x="196" y="259" width="8" height="66" fill="#14100D"/>
+              <rect x="180" y="324" width="40" height="6" fill="#14100D"/>
+              <path d="M180 234 h14 v16 h-14z" fill="#F5EDE0"/><path d="M206 234 h14 v16 h-14z" fill="#F5EDE0"/>
+            </g>
+            <g fill="#8E1B1B" stroke="#14100D" stroke-width="4" stroke-linejoin="round">
+              <rect x="74" y="180" width="14" height="152"/>
+              <rect x="74" y="262" width="76" height="14"/>
+              <rect x="136" y="276" width="14" height="56"/>
+              <rect x="74" y="196" width="14" height="44" fill="#D9A23A"/>
+            </g>
+            <g fill="#8E1B1B" stroke="#14100D" stroke-width="4" stroke-linejoin="round" transform="translate(400 0) scale(-1 1)">
+              <rect x="74" y="180" width="14" height="152"/>
+              <rect x="74" y="262" width="76" height="14"/>
+              <rect x="136" y="276" width="14" height="56"/>
+              <rect x="74" y="196" width="14" height="44" fill="#D9A23A"/>
+            </g>
+          </svg>
+        </div>
+        <span class="pillar__num" aria-hidden="true">02</span>
+      </article>
+
+      <!-- Pillar 03 -->
+      <article class="pillar pillar--velvet" style="--i:2">
+        <div class="pillar__text">
+          <p class="pillar__scene">Scene 03 · On the day</p>
+          <h3>Creative Direction</h3>
+          <p>On the day, every frame is composed: symmetry, colour, small details. The result looks directed, not just recorded.</p>
+        </div>
+        <div class="pillar__art" aria-hidden="true">
+          <svg viewBox="0 0 400 360" class="art art--camera">
+            <g stroke="#F5EDE0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <g class="reel">
+                <circle cx="150" cy="92" r="46" fill="#14100D"/>
+                <circle cx="150" cy="92" r="7" fill="#F5EDE0"/>
+                <circle cx="150" cy="66" r="10" fill="#8E1B1B"/><circle cx="127" cy="105" r="10" fill="#8E1B1B"/><circle cx="173" cy="105" r="10" fill="#8E1B1B"/>
+              </g>
+              <g class="reel">
+                <circle cx="250" cy="92" r="46" fill="#14100D"/>
+                <circle cx="250" cy="92" r="7" fill="#F5EDE0"/>
+                <circle cx="250" cy="66" r="10" fill="#8E1B1B"/><circle cx="227" cy="105" r="10" fill="#8E1B1B"/><circle cx="273" cy="105" r="10" fill="#8E1B1B"/>
+              </g>
+              <rect x="116" y="140" width="168" height="106" rx="8" fill="#D9A23A"/>
+              <rect x="138" y="152" width="34" height="14" rx="3" fill="#14100D"/>
+              <circle cx="200" cy="194" r="36" fill="#14100D"/>
+              <circle cx="200" cy="194" r="20" fill="none" stroke-width="3"/>
+              <circle cx="191" cy="185" r="5" fill="#F5EDE0" stroke="none"/>
+              <rect x="180" y="246" width="40" height="16" fill="#14100D"/>
+              <path d="M200 262 L128 346 M200 262 L272 346 M200 262 V350" fill="none"/>
+            </g>
+            <circle cx="262" cy="159" r="6" fill="#C8281E" class="rec"/>
+          </svg>
+        </div>
+        <span class="pillar__num" aria-hidden="true">03</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 06 STORY — THE ORIGIN STORY ============ -->
+  <section class="story" id="story" data-bg="light">
+    <div class="story__pin">
+      <p class="label story__label">The origin story</p>
+
+      <div class="story__chapters">
+        <article class="chapter" data-bg="#F5EDE0" data-fg="#14100D" style="--cbg:#F5EDE0;--cfg:#14100D">
+          <div class="chapter__inner">
+            <figure class="chapter__img"><img src="assets/img/frame-title.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Title card from the film: 'Wedding of Arbaz & Rumesa' written over a slice of cheesecake."></figure>
+            <div class="chapter__card">
+              <span class="chapter__kicker">Chapter</span>
+              <span class="chapter__num">I</span>
+              <h3 class="chapter__title">A Favour for a Friend</h3>
+              <p>It started with a simple request: a friend asked us to film their wedding.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter" data-bg="#D9A23A" data-fg="#14100D" style="--cbg:#D9A23A;--cfg:#14100D">
+          <div class="chapter__inner">
+            <figure class="chapter__img"><img src="assets/img/still-5.webp" width="1800" height="1013" loading="lazy" decoding="async" alt="The couple standing symmetrically on either side of a pink sweet-shop dispenser."></figure>
+            <div class="chapter__card">
+              <span class="chapter__kicker">Chapter</span>
+              <span class="chapter__num">II</span>
+              <h3 class="chapter__title">A Different Lens</h3>
+              <p>Instead of the usual wedding video, we borrowed from the auteur cinema we loved: symmetrical frames, curated colours, quirky details and a story told on purpose.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter" data-bg="#E9BBA8" data-fg="#14100D" style="--cbg:#E9BBA8;--cfg:#14100D">
+          <div class="chapter__inner">
+            <figure class="chapter__img"><img src="assets/img/frame-hands.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Close-up of two hands, one hennaed, reaching for each other against the trees."></figure>
+            <div class="chapter__card">
+              <span class="chapter__kicker">Chapter</span>
+              <span class="chapter__num">III</span>
+              <h3 class="chapter__title">Something Clicked</h3>
+              <p>Somewhere in the edit, it clicked. We didn't want to just document weddings. We wanted to tell love stories through a creative, personal lens.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="chapter" data-bg="#8E1B1B" data-fg="#F5EDE0" style="--cbg:#8E1B1B;--cfg:#F5EDE0">
+          <div class="chapter__inner">
+            <figure class="chapter__img"><img src="assets/img/still-2.webp" width="1800" height="1013" loading="lazy" decoding="async" alt="The couple sharing cheesecake in a red-tiled diner booth."></figure>
+            <div class="chapter__card">
+              <span class="chapter__kicker">Chapter</span>
+              <span class="chapter__num">IV</span>
+              <h3 class="chapter__title">Qissa Films</h3>
+              <p>So we gave the idea a name: Qissa, the Urdu word for story. And a simple promise: love stories, told differently.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="story__nav" aria-hidden="true">
+        <span class="is-active">I</span><span>II</span><span>III</span><span>IV</span>
+        <i class="story__bar"><b></b></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07 NOW SHOWING — SCENE 2: THE PROJECTION ROOM ============ -->
+  <section class="showing" id="films" data-bg="dark">
+    <div class="showing__pin">
+      <div class="showing__beam" aria-hidden="true"></div>
+      <canvas class="showing__dust" aria-hidden="true"></canvas>
+
+      <header class="showing__head">
+        <p class="label label--light">Now showing</p>
+        <h2 class="showing__title">The Wedding of <em>Arbaz &amp; Rumesa</em></h2>
+      </header>
+
+      <div class="screen">
+        <canvas class="screen__seq" role="img" aria-label="Frames from the film: two hands reaching for each other, then the couple walking away into the trees."></canvas>
+        <video class="screen__video" muted loop playsinline preload="none" poster="assets/img/frame-hands.webp" aria-label="A clip from the film: two hands reaching for each other.">
+          <source src="assets/video/hands-loop.mp4" type="video/mp4">
+        </video>
+        <button class="screen__play" type="button" data-film data-cursor="play">
+          <span class="screen__play-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          Play the full film
+        </button>
+      </div>
+
+      <p class="showing__meta">A wedding film in the auteur style <i>·</i> Shot &amp; directed by Qissa Films</p>
+    </div>
+  </section>
+
+  <!-- ============ 08 FEATURED — FILM STRIP ============ -->
+  <section class="strip" id="archive" data-bg="dark">
+    <div class="strip__pin">
+      <header class="strip__head">
+        <div>
+          <p class="label label--light">From the archive</p>
+          <h2 class="h2" data-split>Every frame, <em>composed.</em></h2>
+        </div>
+        <p class="strip__note">Stills from <em>The Wedding of Arbaz &amp; Rumesa</em>. Tap any frame to watch the film.</p>
+      </header>
+
+      <div class="strip__viewport">
+        <div class="strip__track">
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: The Candy Shop">
+            <div class="frame__img"><img src="assets/img/still-5-sm.webp" srcset="assets/img/still-5-sm.webp 900w, assets/img/still-5.webp 1800w" sizes="(min-width:768px) 50vw, 85vw" width="900" height="506" loading="lazy" decoding="async" alt="The couple flanking a pink sweet dispenser, perfectly symmetrical."></div>
+            <figcaption><span>Scene 01</span>The Candy Shop</figcaption>
+          </figure>
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: The Title Card">
+            <div class="frame__img"><img src="assets/img/frame-title.webp" sizes="(min-width:768px) 50vw, 85vw" width="1600" height="900" loading="lazy" decoding="async" alt="Title card 'Wedding of Arbaz & Rumesa' on a plate of cheesecake."></div>
+            <figcaption><span>Scene 02</span>The Title Card</figcaption>
+          </figure>
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: The Diner">
+            <div class="frame__img"><img src="assets/img/still-2-sm.webp" srcset="assets/img/still-2-sm.webp 900w, assets/img/still-2.webp 1800w" sizes="(min-width:768px) 50vw, 85vw" width="900" height="506" loading="lazy" decoding="async" alt="The couple sharing dessert in a red-tiled diner booth."></div>
+            <figcaption><span>Scene 03</span>The Diner</figcaption>
+          </figure>
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: The Cheesecake">
+            <div class="frame__img"><img src="assets/img/frame-cake.webp" width="1600" height="900" loading="lazy" decoding="async" alt="A golden cheesecake on a mint-green plate in a dessert case."></div>
+            <figcaption><span>Scene 04</span>The Cheesecake</figcaption>
+          </figure>
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: The Wall of Notes">
+            <div class="frame__img"><img src="assets/img/still-3-sm.webp" srcset="assets/img/still-3-sm.webp 900w, assets/img/still-3.webp 1800w" sizes="(min-width:768px) 50vw, 85vw" width="900" height="506" loading="lazy" decoding="async" alt="The couple facing each other across a café table in front of a wall of colourful sticky notes."></div>
+            <figcaption><span>Scene 05</span>The Wall of Notes</figcaption>
+          </figure>
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: The Sweet Aisle">
+            <div class="frame__img"><img src="assets/img/still-6-sm.webp" srcset="assets/img/still-6-sm.webp 900w, assets/img/still-6.webp 1800w" sizes="(min-width:768px) 50vw, 85vw" width="900" height="506" loading="lazy" decoding="async" alt="The couple arm in arm in front of blue and orange sweet shelves."></div>
+            <figcaption><span>Scene 06</span>The Sweet Aisle</figcaption>
+          </figure>
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: The Yellow Flower">
+            <div class="frame__img"><img src="assets/img/still-4-sm.webp" srcset="assets/img/still-4-sm.webp 900w, assets/img/still-4.webp 1800w" sizes="(min-width:768px) 50vw, 85vw" width="900" height="506" loading="lazy" decoding="async" alt="The groom offering the bride a yellow flower in a garden."></div>
+            <figcaption><span>Scene 07</span>The Yellow Flower</figcaption>
+          </figure>
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: The Exit">
+            <div class="frame__img"><img src="assets/img/frame-walk.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The couple walking away together down a leafy green path."></div>
+            <figcaption><span>Scene 08</span>The Exit</figcaption>
+          </figure>
+          <a class="frame frame--end" data-wa="general" data-cursor="book" href="https://wa.me/923111014486" target="_blank" rel="noopener">
+            <span class="frame--end__inner">
+              <span class="label">Scene 09</span>
+              <span class="frame--end__title">Your film <em>could be next.</em></span>
+              <span class="frame--end__cta">Book on WhatsApp ↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACT III DIVIDER ============ -->
+  <section class="act act--velvet" aria-label="Act three: the premiere" data-bg="dark">
+    <div class="act__wipe" aria-hidden="true"></div>
+    <div class="titlecard titlecard--act">
+      <span class="titlecard__small">Act III</span>
+      <span class="titlecard__big" data-split>The Premiere</span>
+    </div>
+  </section>
+
+  <!-- ============ 09 PACKAGES — THE PROGRAMME ============ -->
+  <section class="packages" id="packages" data-bg="light">
+    <header class="section-head">
+      <p class="label" data-reveal>Now booking</p>
+      <h2 class="h2" data-split>The <em>programme.</em></h2>
+      <p class="lead" data-reveal>Three ways to put your love story on screen. Clear prices, no surprises.</p>
+    </header>
+
+    <div class="tickets">
+      <!-- Ticket 01 -->
+      <article class="ticket" data-tilt data-reveal>
+        <div class="ticket__main">
+          <p class="ticket__kicker">Ticket 01 <i>·</i> The Feature</p>
+          <h3>Cinematic Wedding Film</h3>
+          <p class="ticket__desc">Your wedding as a short film: styled, art-directed and story-led.</p>
+          <ul>
+            <li>A cinematic reel for social media</li>
+            <li>A 3–5 minute feature film</li>
+            <li>Pre-production &amp; creative direction</li>
+            <li>Fully edited &amp; colour-graded</li>
+          </ul>
+          <p class="ticket__price"><small>From</small> <span>PKR 50,000</span></p>
+          <a class="btn btn--red" data-wa="feature" data-cursor="book" href="https://wa.me/923111014486" target="_blank" rel="noopener">Book The Feature</a>
+        </div>
+        <div class="ticket__stub"><span>Admit two</span><b>No. 001</b></div>
+        <span class="ticket__sheen" aria-hidden="true"></span>
+      </article>
+
+      <!-- Ticket 02 -->
+      <article class="ticket ticket--red" data-tilt data-reveal>
+        <span class="ticket__badge">Photo + Film</span>
+        <div class="ticket__main">
+          <p class="ticket__kicker">Ticket 02 <i>·</i> The Full Production</p>
+          <h3>Photo + Video Packages</h3>
+          <p class="ticket__desc">One crew, one vision, so your photos and your film finally match.</p>
+          <div class="tiers" role="radiogroup" aria-label="Choose how many events">
+            <button type="button" role="radio" aria-checked="true" data-tier="single">1 event</button>
+            <button type="button" role="radio" aria-checked="false" data-tier="two">2 events</button>
+            <button type="button" role="radio" aria-checked="false" data-tier="full">Full wedding</button>
+          </div>
+          <ul>
+            <li>Photography &amp; film by one team</li>
+            <li>Matching colour grade across both</li>
+            <li>Pre-production &amp; creative direction</li>
+            <li>Edited film + curated photo gallery</li>
+          </ul>
+          <p class="ticket__price"><small class="tier-label">Single event</small> <span>PKR <span class="price-roll" aria-live="polite">75,000</span></span></p>
+          <a class="btn btn--ivory" data-wa="production" data-cursor="book" href="https://wa.me/923111014486" target="_blank" rel="noopener">Book The Full Production</a>
+        </div>
+        <div class="ticket__stub"><span>Admit two</span><b>No. 002</b></div>
+        <span class="ticket__sheen" aria-hidden="true"></span>
+      </article>
+
+      <!-- Ticket 03 -->
+      <article class="ticket ticket--blush" data-tilt data-reveal>
+        <div class="ticket__main">
+          <p class="ticket__kicker">Ticket 03 <i>·</i> The Teaser</p>
+          <h3>Pre-Wedding Shoot</h3>
+          <p class="ticket__desc">A styled photo and video session before the big day. It's the trailer before the feature.</p>
+          <ul>
+            <li>A styled, art-directed session</li>
+            <li>Photos and a short cinematic clip</li>
+            <li>A relaxed way to meet us before the wedding</li>
+          </ul>
+          <p class="ticket__price"><small>Flat</small> <span>PKR 25,000</span></p>
+          <a class="btn btn--ink" data-wa="teaser" data-cursor="book" href="https://wa.me/923111014486" target="_blank" rel="noopener">Book The Teaser</a>
+        </div>
+        <div class="ticket__stub"><span>Admit two</span><b>No. 003</b></div>
+        <span class="ticket__sheen" aria-hidden="true"></span>
+      </article>
+    </div>
+
+    <!-- How booking works -->
+    <div class="steps">
+      <div class="step" data-reveal>
+        <span class="step__num">1</span>
+        <h3>Message us</h3>
+        <p>Send your date and city on WhatsApp.</p>
+      </div>
+      <div class="step" data-reveal>
+        <span class="step__num">2</span>
+        <h3>Story call</h3>
+        <p>A quick chat about you two and the film you want.</p>
+      </div>
+      <div class="step" data-reveal>
+        <span class="step__num">3</span>
+        <h3>Lock the date</h3>
+        <p>Confirm your package and we start pre-production.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 FINAL CTA — SCENE 3: THE END CREDITS ============ -->
+  <section class="credits" id="book" data-bg="dark">
+    <div class="credits__pin">
+      <div class="credits__roll">
+        <p class="credits__intro">Qissa Films presents</p>
+        <dl>
+          <div><dt>Starring</dt><dd>You Two</dd></div>
+          <div><dt>Directed by</dt><dd>Qissa Films</dd></div>
+          <div><dt>Story by</dt><dd>Your families, your friends &amp; that one uncle</dd></div>
+          <div><dt>Pre-production</dt><dd>Mood boards, shot lists &amp; colour palettes</dd></div>
+          <div><dt>Filmed on location</dt><dd>Wherever you say <em>"Qubool Hai"</em></dd></div>
+          <div><dt>Colour grade</dt><dd>Done with love</dd></div>
+          <div><dt>Runtime</dt><dd>3–5 minutes you'll watch forever</dd></div>
+        </dl>
+      </div>
+
+      <div class="credits__final">
+        <h2 class="credits__title" data-split-credits>Your film <em>starts here.</em></h2>
+        <div class="admit">
+          <div class="admit__main">
+            <p class="admit__kicker">Admit two <i>·</i> Your premiere</p>
+            <p class="admit__title">Your wedding.<br><em>The premiere.</em></p>
+            <a class="btn btn--ink btn--lg magnetic" data-wa="general" data-cursor="book" href="https://wa.me/923111014486" target="_blank" rel="noopener">
+              Book on WhatsApp
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <p class="admit__note">Tell us your date and city, and we'll take it from there. Wedding season books up early.</p>
+          </div>
+          <div class="admit__stub" aria-hidden="true"><span>No.</span><b>0001</b><span>Admit two</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 12 FOOTER ============ -->
+<footer class="footer" data-bg="dark">
+  <div class="footer__top">
+    <div class="footer__col">
+      <p class="label label--light">Navigate</p>
+      <a href="#films">Films</a>
+      <a href="#story">Story</a>
+      <a href="#packages">Packages</a>
+      <a href="#book">Book a date</a>
+    </div>
+    <div class="footer__col">
+      <p class="label label--light">Contact</p>
+      <a data-wa="general" href="https://wa.me/923111014486" target="_blank" rel="noopener">WhatsApp · +92 311 1014486</a>
+      <a href="https://www.instagram.com/shayan.j_visuals/" target="_blank" rel="noopener">Instagram · @shayan.j_visuals</a>
+    </div>
+    <div class="footer__col">
+      <p class="label label--light">Based in</p>
+      <p>Pakistan, available nationwide for weddings and destination shoots.</p>
+    </div>
+  </div>
+
+  <div class="footer__mark">
+    <span class="footer__word" data-split>Qissa Films</span>
+    <span class="footer__urdu" lang="ur" dir="rtl" aria-hidden="true">قصہ</span>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2026 Qissa Films</span>
+    <span><em>Love stories, told differently.</em></span>
+    <a href="#top">Back to the opening scene ↑</a>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<div class="wa-float">
+  <a class="wa-float__btn magnetic" data-wa="general" data-cursor="book" href="https://wa.me/923111014486" target="_blank" rel="noopener" aria-label="Book on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+    <span>Book on WhatsApp</span>
+  </a>
+</div>
+
+<!-- Film lightbox -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="The Wedding of Arbaz and Rumesa, full film" hidden>
+  <button class="lightbox__close" type="button" aria-label="Close the film">Close <span aria-hidden="true">✕</span></button>
+  <div class="lightbox__frame">
+    <video controls playsinline preload="none" poster="assets/video/qissa-film-poster.jpg">
+      <source src="assets/video/qissa-film.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="lightbox__caption">The Wedding of <em>Arbaz &amp; Rumesa</em> <i>·</i> a Qissa Films production</p>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script defer src="script.js"></script>
+</body>
+</html>
