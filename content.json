@@ -1,7 +1,8 @@
 {
   "meta": {
     "schema": 1,
-    "build": "studio1"
+    "build": "p35k",
+    "publishedAt": "2026-12-11T12:35:12.815Z"
   },
   "github": {
     "owner": "qissafilms",
@@ -408,11 +409,11 @@
           "A relaxed way to meet us before the wedding"
         ],
         "priceLabel": "Flat",
-        "price": "25,000",
+        "price": "35,000",
         "tiersLabel": "",
         "tiers": [],
         "button": "Book The Teaser",
-        "message": "Hi Qissa Films! 🎬 I'd love to book The Teaser (Pre-Wedding Shoot, PKR 25,000). Our date is ____."
+        "message": "Hi Qissa Films! 🎬 I'd love to book The Teaser (Pre-Wedding Shoot, PKR 35,000). Our date is ____."
       }
     ],
     "ticketWord": "Ticket"
