@@ -1,0 +1,481 @@
+{
+  "meta": {
+    "schema": 1,
+    "build": "studio1"
+  },
+  "github": {
+    "owner": "qissafilms",
+    "repo": "qissafilms.github.io",
+    "branch": "main"
+  },
+  "site": {
+    "url": "https://qissafilms.github.io/",
+    "title": "Qissa Films — Cinematic Wedding Films in Pakistan",
+    "description": "Qissa Films makes wedding films that feel like movies: pre-production, storytelling and creative direction for couples across Pakistan. Book on WhatsApp.",
+    "shareTitle": "Qissa Films — Your wedding. The motion picture.",
+    "shareDescription": "Cinematic wedding films with pre-production, storytelling and creative direction. Love stories, told differently.",
+    "shareImage": "assets/og-image.jpg",
+    "themeColor": "#C8281E"
+  },
+  "brand": {
+    "name": "Qissa Films",
+    "urdu": "قصہ",
+    "tagline": "Love stories, told differently."
+  },
+  "contact": {
+    "whatsapp": "923111014486",
+    "whatsappDisplay": "+92 311 1014486",
+    "generalMessage": "Hi Qissa Films! 🎬 We're getting married on ____ in ____ and we'd love our wedding to feel like a movie. Can we talk?",
+    "instagramUrl": "https://www.instagram.com/shayan.j_visuals/",
+    "instagramHandle": "@shayan.j_visuals",
+    "location": "Pakistan, available nationwide for weddings and destination shoots."
+  },
+  "theme": {
+    "velvet": "#8E1B1B",
+    "red": "#C8281E",
+    "ivory": "#F5EDE0",
+    "paper": "#EBDFCB",
+    "ink": "#14100D",
+    "mustard": "#D9A23A",
+    "blush": "#E9BBA8",
+    "teak": "#6E3B22",
+    "night": "#0C0A09"
+  },
+  "features": {
+    "loader": true,
+    "smoothScroll": true,
+    "cursor": true,
+    "grain": true,
+    "letterbox": true,
+    "dust": true,
+    "floatingWhatsapp": true
+  },
+  "sections": {
+    "stats": true,
+    "mission": true,
+    "act2": true,
+    "pillars": true,
+    "story": true,
+    "showing": true,
+    "strip": true,
+    "act3": true,
+    "packages": true,
+    "steps": true,
+    "credits": true
+  },
+  "nav": {
+    "films": "Films",
+    "story": "Story",
+    "packages": "Packages",
+    "book": "Book a date",
+    "menuStory": "Our story",
+    "menuLabel": "Programme",
+    "cta": "Book on WhatsApp"
+  },
+  "loader": {
+    "caption": "Qissa Films presents"
+  },
+  "hero": {
+    "image": {
+      "src": "assets/img/still-1.webp",
+      "width": 1800,
+      "height": 1013,
+      "srcSm": "assets/img/still-1-sm.webp",
+      "smWidth": 900,
+      "smHeight": 506,
+      "alt": "Arbaz and Rumesa holding hands, perfectly centred against a wall of green, a still from their Qissa wedding film."
+    },
+    "cardSmall": "Qissa Films",
+    "cardBig": "presents",
+    "hint": "Scroll to raise the curtain",
+    "eyebrow": "A Qissa Films Production · Wedding Films · Pakistan",
+    "line1": "Your wedding.",
+    "line2": "*The motion picture.*",
+    "sub": "Pre-production, storytelling and creative direction, so your wedding plays like a film, not a highlight reel.",
+    "cta": "Book your premiere",
+    "cta2": "Watch the reel"
+  },
+  "stats": {
+    "label": "Qissa Films in numbers",
+    "items": [
+      {
+        "value": "1",
+        "text": "team: photo & film, one vision"
+      },
+      {
+        "value": "3–5",
+        "text": "minute feature film"
+      },
+      {
+        "value": "100%",
+        "text": "edited & colour-graded in-house"
+      },
+      {
+        "value": "24",
+        "text": "frames per second of you two"
+      },
+      {
+        "value": "∞",
+        "text": "rewatches, the only stat that matters"
+      }
+    ]
+  },
+  "mission": {
+    "label": "Act I · The idea",
+    "manifesto": "Most wedding videos record what happened. We tell the story of what it *felt* like.",
+    "word": "qis·sa",
+    "pos": "noun · Urdu",
+    "meanings": [
+      "a story; a tale.",
+      "the kind worth retelling. Once told in the storytellers' bazaar of Peshawar, now told at twenty-four frames per second."
+    ],
+    "line": "Our mission: to make your wedding feel like a movie."
+  },
+  "act2": {
+    "small": "Act II",
+    "big": "The Craft"
+  },
+  "pillars": {
+    "label": "How a qissa is made",
+    "title": "Three acts, *before the first take.*",
+    "items": [
+      {
+        "scene": "Scene 01 · Before the day",
+        "title": "Pre-Production",
+        "text": "Before the day, we plan your film the way a director would: mood boards, colour palettes, locations and a shot list built around the two of you.",
+        "art": "clapper",
+        "color": "mustard"
+      },
+      {
+        "scene": "Scene 02 · Finding the story",
+        "title": "Storytelling",
+        "text": "We find the story only you two have: how you met, the inside jokes, the quirks. Then we build the film around it, with a beginning, a middle and an ending.",
+        "art": "chairs",
+        "color": "blush"
+      },
+      {
+        "scene": "Scene 03 · On the day",
+        "title": "Creative Direction",
+        "text": "On the day, every frame is composed: symmetry, colour, small details. The result looks directed, not just recorded.",
+        "art": "camera",
+        "color": "velvet"
+      }
+    ]
+  },
+  "story": {
+    "label": "The origin story",
+    "chapters": [
+      {
+        "title": "A Favour for a Friend",
+        "text": "It started with a simple request: a friend asked us to film their wedding.",
+        "bg": "#F5EDE0",
+        "image": {
+          "src": "assets/img/frame-title.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "Title card from the film: 'Wedding of Arbaz & Rumesa' written over a slice of cheesecake."
+        }
+      },
+      {
+        "title": "A Different Lens",
+        "text": "Instead of the usual wedding video, we borrowed from the auteur cinema we loved: symmetrical frames, curated colours, quirky details and a story told on purpose.",
+        "bg": "#D9A23A",
+        "image": {
+          "src": "assets/img/still-5.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "The couple standing symmetrically on either side of a pink sweet-shop dispenser."
+        }
+      },
+      {
+        "title": "Something Clicked",
+        "text": "Somewhere in the edit, it clicked. We didn't want to just document weddings. We wanted to tell love stories through a creative, personal lens.",
+        "bg": "#E9BBA8",
+        "image": {
+          "src": "assets/img/frame-hands.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "Close-up of two hands, one hennaed, reaching for each other against the trees."
+        }
+      },
+      {
+        "title": "Qissa Films",
+        "text": "So we gave the idea a name: Qissa, the Urdu word for story. And a simple promise: love stories, told differently.",
+        "bg": "#8E1B1B",
+        "image": {
+          "src": "assets/img/still-2.webp",
+          "width": 1800,
+          "height": 1013,
+          "alt": "The couple sharing cheesecake in a red-tiled diner booth."
+        }
+      }
+    ],
+    "kicker": "Chapter"
+  },
+  "showing": {
+    "label": "Now showing",
+    "title": "The Wedding of *Arbaz & Rumesa*",
+    "seq": {
+      "dir": "assets/seq",
+      "count": 113
+    },
+    "seqAlt": "Frames from the film: two hands reaching for each other, then the couple walking away into the trees.",
+    "loop": {
+      "src": "assets/video/hands-loop.mp4",
+      "poster": "assets/img/frame-hands.webp",
+      "alt": "A clip from the film: two hands reaching for each other."
+    },
+    "playLabel": "Play the full film",
+    "meta": "A wedding film in the auteur style · Shot & directed by Qissa Films"
+  },
+  "film": {
+    "src": "assets/video/qissa-film.mp4",
+    "poster": "assets/video/qissa-film-poster.jpg",
+    "caption": "The Wedding of *Arbaz & Rumesa* · a Qissa Films production",
+    "closeLabel": "Close"
+  },
+  "strip": {
+    "label": "From the archive",
+    "title": "Every frame, *composed.*",
+    "note": "Stills from *The Wedding of Arbaz & Rumesa*. Tap any frame to watch the film.",
+    "frames": [
+      {
+        "title": "The Candy Shop",
+        "image": {
+          "src": "assets/img/still-5.webp",
+          "width": 1800,
+          "height": 1013,
+          "srcSm": "assets/img/still-5-sm.webp",
+          "smWidth": 900,
+          "smHeight": 506,
+          "alt": "The couple flanking a pink sweet dispenser, perfectly symmetrical."
+        }
+      },
+      {
+        "title": "The Title Card",
+        "image": {
+          "src": "assets/img/frame-title.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "Title card 'Wedding of Arbaz & Rumesa' on a plate of cheesecake."
+        }
+      },
+      {
+        "title": "The Diner",
+        "image": {
+          "src": "assets/img/still-2.webp",
+          "width": 1800,
+          "height": 1013,
+          "srcSm": "assets/img/still-2-sm.webp",
+          "smWidth": 900,
+          "smHeight": 506,
+          "alt": "The couple sharing dessert in a red-tiled diner booth."
+        }
+      },
+      {
+        "title": "The Cheesecake",
+        "image": {
+          "src": "assets/img/frame-cake.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "A golden cheesecake on a mint-green plate in a dessert case."
+        }
+      },
+      {
+        "title": "The Wall of Notes",
+        "image": {
+          "src": "assets/img/still-3.webp",
+          "width": 1800,
+          "height": 1013,
+          "srcSm": "assets/img/still-3-sm.webp",
+          "smWidth": 900,
+          "smHeight": 506,
+          "alt": "The couple facing each other across a café table in front of a wall of colourful sticky notes."
+        }
+      },
+      {
+        "title": "The Sweet Aisle",
+        "image": {
+          "src": "assets/img/still-6.webp",
+          "width": 1800,
+          "height": 1013,
+          "srcSm": "assets/img/still-6-sm.webp",
+          "smWidth": 900,
+          "smHeight": 506,
+          "alt": "The couple arm in arm in front of blue and orange sweet shelves."
+        }
+      },
+      {
+        "title": "The Yellow Flower",
+        "image": {
+          "src": "assets/img/still-4.webp",
+          "width": 1800,
+          "height": 1013,
+          "srcSm": "assets/img/still-4-sm.webp",
+          "smWidth": 900,
+          "smHeight": 506,
+          "alt": "The groom offering the bride a yellow flower in a garden."
+        }
+      },
+      {
+        "title": "The Exit",
+        "image": {
+          "src": "assets/img/frame-walk.webp",
+          "width": 1600,
+          "height": 900,
+          "alt": "The couple walking away together down a leafy green path."
+        }
+      }
+    ],
+    "endTitle": "Your film *could be next.*",
+    "endCta": "Book on WhatsApp ↗",
+    "sceneLabel": "Scene"
+  },
+  "act3": {
+    "small": "Act III",
+    "big": "The Premiere"
+  },
+  "packages": {
+    "label": "Now booking",
+    "title": "The *programme.*",
+    "lead": "Three ways to put your love story on screen. Clear prices, no surprises.",
+    "currency": "PKR",
+    "stubLabel": "Admit two",
+    "tickets": [
+      {
+        "name": "The Feature",
+        "title": "Cinematic Wedding Film",
+        "desc": "Your wedding as a short film: styled, art-directed and story-led.",
+        "style": "ivory",
+        "badge": "",
+        "features": [
+          "A cinematic reel for social media",
+          "A 3–5 minute feature film",
+          "Pre-production & creative direction",
+          "Fully edited & colour-graded"
+        ],
+        "priceLabel": "From",
+        "price": "50,000",
+        "tiersLabel": "",
+        "tiers": [],
+        "button": "Book The Feature",
+        "message": "Hi Qissa Films! 🎬 I'm interested in The Feature (Cinematic Wedding Film, from PKR 50,000). Our date is ____ in ____."
+      },
+      {
+        "name": "The Full Production",
+        "title": "Photo + Video Packages",
+        "desc": "One crew, one vision, so your photos and your film finally match.",
+        "style": "red",
+        "badge": "Photo + Film",
+        "features": [
+          "Photography & film by one team",
+          "Matching colour grade across both",
+          "Pre-production & creative direction",
+          "Edited film + curated photo gallery"
+        ],
+        "priceLabel": "",
+        "price": "",
+        "tiersLabel": "Choose how many events",
+        "tiers": [
+          {
+            "button": "1 event",
+            "label": "Single event",
+            "price": "75,000"
+          },
+          {
+            "button": "2 events",
+            "label": "Two events",
+            "price": "130,000"
+          },
+          {
+            "button": "Full wedding",
+            "label": "Full wedding",
+            "price": "195,000"
+          }
+        ],
+        "button": "Book The Full Production",
+        "message": "Hi Qissa Films! 🎬 I'm interested in The Full Production: {tier} (PKR {price}). Our date is ____ in ____."
+      },
+      {
+        "name": "The Teaser",
+        "title": "Pre-Wedding Shoot",
+        "desc": "A styled photo and video session before the big day. It's the trailer before the feature.",
+        "style": "blush",
+        "badge": "",
+        "features": [
+          "A styled, art-directed session",
+          "Photos and a short cinematic clip",
+          "A relaxed way to meet us before the wedding"
+        ],
+        "priceLabel": "Flat",
+        "price": "25,000",
+        "tiersLabel": "",
+        "tiers": [],
+        "button": "Book The Teaser",
+        "message": "Hi Qissa Films! 🎬 I'd love to book The Teaser (Pre-Wedding Shoot, PKR 25,000). Our date is ____."
+      }
+    ],
+    "ticketWord": "Ticket"
+  },
+  "steps": {
+    "items": [
+      {
+        "title": "Message us",
+        "text": "Send your date and city on WhatsApp."
+      },
+      {
+        "title": "Story call",
+        "text": "A quick chat about you two and the film you want."
+      },
+      {
+        "title": "Lock the date",
+        "text": "Confirm your package and we start pre-production."
+      }
+    ]
+  },
+  "credits": {
+    "intro": "Qissa Films presents",
+    "items": [
+      {
+        "role": "Starring",
+        "name": "You Two"
+      },
+      {
+        "role": "Directed by",
+        "name": "Qissa Films"
+      },
+      {
+        "role": "Story by",
+        "name": "Your families, your friends & that one uncle"
+      },
+      {
+        "role": "Pre-production",
+        "name": "Mood boards, shot lists & colour palettes"
+      },
+      {
+        "role": "Filmed on location",
+        "name": "Wherever you say *\"Qubool Hai\"*"
+      },
+      {
+        "role": "Colour grade",
+        "name": "Done with love"
+      },
+      {
+        "role": "Runtime",
+        "name": "3–5 minutes you'll watch forever"
+      }
+    ],
+    "title": "Your film *starts here.*",
+    "admitKicker": "Admit two · Your premiere",
+    "admitTitle": "Your wedding.\n*The premiere.*",
+    "button": "Book on WhatsApp",
+    "note": "Tell us your date and city, and we'll take it from there. Wedding season books up early.",
+    "stub": "0001"
+  },
+  "footer": {
+    "navLabel": "Navigate",
+    "contactLabel": "Contact",
+    "locationLabel": "Based in",
+    "backToTop": "Back to the opening scene ↑"
+  }
+}

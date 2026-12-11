@@ -5,22 +5,30 @@
 (() => {
   'use strict';
 
-  /* ---------- CONFIG: edit contact details here ---------- */
-  const CONFIG = {
-    whatsapp: '923111014486', // international format, no "+"
-    messages: {
-      general: "Hi Qissa Films! 🎬 We're getting married on ____ in ____ and we'd love our wedding to feel like a movie. Can we talk?",
-      feature: "Hi Qissa Films! 🎬 I'm interested in The Feature (Cinematic Wedding Film, from PKR 50,000). Our date is ____ in ____.",
-      production: "Hi Qissa Films! 🎬 I'm interested in The Full Production: {tier} (PKR {price}). Our date is ____ in ____.",
-      teaser: "Hi Qissa Films! 🎬 I'd love to book The Teaser (Pre-Wedding Shoot, PKR 25,000). Our date is ____."
-    },
-    tiers: {
-      single: { label: 'Single event', price: '75,000' },
-      two: { label: 'Two events', price: '130,000' },
-      full: { label: 'Full wedding', price: '195,000' }
-    },
-    seq: { count: 113, path: (i) => `assets/seq/f${String(i).padStart(3, '0')}.webp` }
+  /* ---------- CONFIG ----------
+     Written into index.html (#qissa-config) by the admin panel from content.json.
+     Edit content in /admin, not here. These defaults only apply if that block is missing. */
+  const DEFAULTS = {
+    whatsapp: '923111014486',
+    messages: { general: "Hi Qissa Films! 🎬 We're getting married on ____ in ____ and we'd love our wedding to feel like a movie. Can we talk?" },
+    tiers: {},
+    seq: { dir: 'assets/seq', count: 113 },
+    features: { loader: true, smoothScroll: true, cursor: true, grain: true, letterbox: true, dust: true, floatingWhatsapp: true }
   };
+  const CONFIG = (() => {
+    try {
+      const el = document.getElementById('qissa-config');
+      const c = el ? JSON.parse(el.textContent) : {};
+      return {
+        ...DEFAULTS, ...c,
+        messages: { ...DEFAULTS.messages, ...(c.messages || {}) },
+        seq: { ...DEFAULTS.seq, ...(c.seq || {}) },
+        features: { ...DEFAULTS.features, ...(c.features || {}) }
+      };
+    } catch (err) { return DEFAULTS; }
+  })();
+  CONFIG.seq.path = (i) => (CONFIG.seq.urls ? CONFIG.seq.urls[i] : `${CONFIG.seq.dir}/f${String(i).padStart(3, '0')}.webp`);
+  const FEAT = CONFIG.features;
 
   /* ---------- helpers ---------- */
   const $ = (s, c = document) => c.querySelector(s);
@@ -33,13 +41,22 @@
   const motion = hasGSAP && !reduceMotion;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const safe = (name, fn) => { try { fn(); } catch (err) { console.warn(`[qissa] ${name} failed`, err); } };
+  const preview = root.hasAttribute('data-preview'); // running inside the admin panel's live preview
+  // true when a text colour is dark (used to switch the nav to dark ink)
+  const darkText = (hex) => {
+    let h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+    if (!/^[0-9a-f]{6}$/i.test(h)) return true;
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 140;
+  };
 
   if (motion) root.classList.add('motion');
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) window.scrollTo(0, 0);
 
   let lenis = null;
-  let tier = 'single';
+  const tierSel = {}; // selected tier index per ticket key
 
   if (hasGSAP) {
     gsap.registerPlugin(ScrollTrigger);
@@ -102,12 +119,13 @@
 
   /* ---------- WhatsApp links ---------- */
   function waHref(key) {
-    let msg = CONFIG.messages[key] || CONFIG.messages.general;
-    if (key === 'production') {
-      const t = CONFIG.tiers[tier];
-      msg = msg.replace('{tier}', t.label).replace('{price}', t.price);
+    let msg = CONFIG.messages[key] || CONFIG.messages.general || '';
+    const tiers = CONFIG.tiers[key];
+    if (tiers && tiers.length) {
+      const t = tiers[tierSel[key] || 0] || tiers[0];
+      msg = msg.split('{tier}').join(t.label).split('{price}').join(t.price);
     }
-    return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/${CONFIG.whatsapp}` + (msg ? `?text=${encodeURIComponent(msg)}` : '');
   }
   function initWhatsApp() {
     $$('[data-wa]').forEach((a) => {
@@ -119,7 +137,7 @@
 
   /* ---------- Lenis smooth scroll ---------- */
   function initLenis() {
-    if (!motion || typeof window.Lenis === 'undefined') return;
+    if (!motion || !FEAT.smoothScroll || typeof window.Lenis === 'undefined') return;
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, wheelMultiplier: 1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -147,9 +165,18 @@
   }
 
   /* ---------- Preloader: 3 · 2 · 1 film leader ---------- */
+  function heroIntro() {
+    gsap.fromTo('.hero__card .titlecard', { scale: 0.88, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'expo.out' });
+    gsap.fromTo('.hero__hint', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1, delay: 0.5 });
+  }
+
   async function runLoader() {
     const loader = $('.loader');
-    if (!loader) return;
+    if (!loader || preview) {
+      if (loader) loader.remove();
+      if (motion) heroIntro();
+      return;
+    }
     if (!motion) { loader.remove(); return; }
     lenis && lenis.stop();
     const num = $('.loader__num');
@@ -172,8 +199,7 @@
     await gsap.to(loader, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.95, ease: 'power4.inOut' }).then();
     loader.remove();
     lenis && lenis.start();
-    gsap.fromTo('.hero__card .titlecard', { scale: 0.88, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 1.2, ease: 'expo.out' });
-    gsap.fromTo('.hero__hint', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1, delay: 0.5 });
+    heroIntro();
   }
 
   /* =========================================================
@@ -409,7 +435,7 @@
 
   /* ---------- Mission manifesto ---------- */
   function initMission() {
-    if (!motion) return;
+    if (!motion || !$('.mission')) return;
     const words = splitWords($('.manifesto'));
     gsap.fromTo(words, { opacity: 0.12 }, {
       opacity: 1, stagger: 0.1, ease: 'none',
@@ -473,7 +499,7 @@
     const bar = $('.story__bar b', sec);
     const nav = $('.nav');
 
-    if (!motion) return;
+    if (!motion || !chapters.length) return;
 
     mm.add('(min-width: 768px)', () => {
       const cards = chapters.map((c) => $('.chapter__card', c));
@@ -501,7 +527,7 @@
             let idx = 0;
             switchAt.forEach((t, i) => { if (now >= t) idx = i; });
             navSpans.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-            if (self.isActive) nav.classList.toggle('nav--ink', chapters[idx].dataset.fg !== '#F5EDE0');
+            if (self.isActive) nav.classList.toggle('nav--ink', darkText(chapters[idx].dataset.fg));
           }
         }
       });
@@ -622,21 +648,24 @@
           onEnterBack: load
         }
       });
-      tl.to(st, { f: N - 1, duration: 1, onUpdate: () => { target = Math.round(st.f); render(); } }, 0)
+      tl.to(st, { f: Math.max(0, N - 1), duration: 1, onUpdate: () => { target = Math.round(st.f); render(); } }, 0)
         .fromTo(canvas, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(12.8% 0% 12.8% 0%)', duration: 0.35, ease: 'power2.inOut' }, 0.05)
-        .fromTo('.bars span', { scaleY: 0 }, { scaleY: 1, duration: 0.14 }, 0)
-        .to('.bars span', { scaleY: 0, duration: 0.12 }, 0.88)
         .fromTo('.showing__beam', { opacity: 0.3 }, { opacity: 0.85, duration: 0.4 }, 0);
+      const bars = $$('.bars span');
+      if (bars.length) {
+        tl.fromTo(bars, { scaleY: 0 }, { scaleY: 1, duration: 0.14 }, 0)
+          .to(bars, { scaleY: 0, duration: 0.12 }, 0.88);
+      }
       return () => {
         removeEventListener('resize', onResize);
-        gsap.set(['.bars span', canvas], { clearProps: 'all' });
+        gsap.set([...bars, canvas], { clearProps: 'all' });
       };
     });
   }
 
   function initDust() {
     const c = $('.showing__dust');
-    if (!c || !motion) return;
+    if (!c || !motion || !FEAT.dust) return;
     const ctx = c.getContext('2d');
     let W = 0, H = 0, parts = [], visible = false;
     const size = () => {
@@ -710,26 +739,35 @@
   }
 
   function initTickets() {
-    const priceEl = $('.price-roll');
-    const tierLabel = $('.tier-label');
-    if (priceEl) priceEl.innerHTML = [...priceEl.textContent.trim()].map((ch) => `<span>${ch}</span>`).join('');
+    $$('.price-roll').forEach((el) => {
+      el.innerHTML = [...el.textContent.trim()].map((ch) => `<span>${ch}</span>`).join('');
+    });
 
-    $$('.tiers button').forEach((btn, i, all) => {
-      btn.addEventListener('click', () => {
-        if (btn.getAttribute('aria-checked') === 'true') return;
-        all.forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
-        tier = btn.dataset.tier;
-        const t = CONFIG.tiers[tier];
-        if (tierLabel) tierLabel.textContent = t.label;
-        if (priceEl) rollPrice(priceEl, t.price);
-        $$('[data-wa="production"]').forEach((a) => { a.href = waHref('production'); });
-      });
-      btn.addEventListener('keydown', (e) => {
-        if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-        e.preventDefault();
-        const n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
-        n.focus();
-        n.click();
+    // each ticket with options (e.g. 1 event / 2 events / full wedding) has its own toggle
+    $$('.tiers').forEach((group) => {
+      const key = group.dataset.key;
+      const ticket = group.closest('.ticket') || document;
+      const priceEl = $('.price-roll', ticket);
+      const tierLabel = $('.tier-label', ticket);
+      const all = $$('button', group);
+      all.forEach((btn, i) => {
+        btn.addEventListener('click', () => {
+          if (btn.getAttribute('aria-checked') === 'true') return;
+          all.forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
+          tierSel[key] = Number(btn.dataset.tier) || 0;
+          const t = (CONFIG.tiers[key] || [])[tierSel[key]];
+          if (!t) return;
+          if (tierLabel) tierLabel.textContent = t.label;
+          if (priceEl) rollPrice(priceEl, t.price);
+          $$(`[data-wa="${key}"]`).forEach((a) => { a.href = waHref(key); });
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+          e.preventDefault();
+          const n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length];
+          n.focus();
+          n.click();
+        });
       });
     });
 
@@ -855,18 +893,23 @@
     const bar = $('.progress span');
     if (!hasGSAP) { float && float.classList.add('is-visible'); return; }
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (s) => { if (bar) bar.style.transform = `scaleX(${s.progress.toFixed(4)})`; } });
-    ScrollTrigger.create({
-      trigger: '.stats', start: 'top 50%',
-      onEnter: () => float && float.classList.add('is-visible'),
-      onLeaveBack: () => float && float.classList.remove('is-visible')
-    });
+    // the floating button appears once the opening scene is over (the section after the hero)
+    const hero = $('.hero');
+    const afterHero = (hero && hero.nextElementSibling) || $('.footer');
+    if (float && afterHero) {
+      ScrollTrigger.create({
+        trigger: afterHero, start: 'top 50%',
+        onEnter: () => float.classList.add('is-visible'),
+        onLeaveBack: () => float.classList.remove('is-visible')
+      });
+    }
     // the footer has its own WhatsApp link, so the floating button steps aside there
-    ScrollTrigger.create({ trigger: '.footer', start: 'top 85%', onToggle: (s) => document.body.classList.toggle('in-footer', s.isActive) });
+    if ($('.footer')) ScrollTrigger.create({ trigger: '.footer', start: 'top 85%', onToggle: (s) => document.body.classList.toggle('in-footer', s.isActive) });
   }
 
   /* ---------- Custom cursor + magnetic buttons ---------- */
   function initCursor() {
-    if (!motion || !finePointer) return;
+    if (!motion || !finePointer || !FEAT.cursor || !$('.cursor')) return;
     const cursor = $('.cursor');
     const dot = $('.cursor__dot');
     const ring = $('.cursor__ring');
@@ -962,6 +1005,56 @@
     });
   }
 
+  /* ---------- Admin live preview hooks ---------- */
+  function initPreviewHooks() {
+    if (!preview) return;
+    const ready = new Promise((r) => {
+      if (document.readyState === 'complete') r();
+      else addEventListener('load', r, { once: true });
+    })
+      .then(() => (document.fonts ? document.fonts.ready : null))
+      .then(() => { if (hasGSAP) ScrollTrigger.refresh(); });
+    const go = (y) => {
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+      if (hasGSAP) ScrollTrigger.update();
+    };
+    const curY = () => (lenis ? lenis.scroll : window.scrollY);
+    const targetY = (sel) => {
+      if (sel === 'top') return 0;
+      if (sel === 'hero-open') {
+        // the curtain fully raised, headline showing
+        const st = hasGSAP && ScrollTrigger.getAll().find((t) => t.trigger === $('.hero') && t.pin);
+        return st ? st.start + (st.end - st.start) * 0.94 : 0;
+      }
+      const el = $(sel);
+      if (!el) return null;
+      const box = el.parentElement && el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el;
+      return box.getBoundingClientRect().top + curY();
+    };
+    // jump, then keep following the target for a moment: the layout can still
+    // shift while images and pinned sections settle (stops if someone scrolls)
+    let jump = 0;
+    const follow = (target) => {
+      const y = target();
+      if (y == null) return;
+      go(y);
+      const id = ++jump;
+      let last = curY();
+      [400, 1000, 2000].forEach((ms) => setTimeout(() => {
+        if (id !== jump || Math.abs(curY() - last) > 4) return;
+        const y2 = target();
+        if (y2 != null && Math.abs(y2 - last) > 4) { go(y2); last = curY(); }
+      }, ms));
+    };
+    window.__qissa = {
+      ready,
+      scrollY: curY,
+      scrollTo: (y) => ready.then(() => follow(() => y)),
+      scrollToSection: (sel) => ready.then(() => follow(() => targetY(sel)))
+    };
+  }
+
   /* ---------- Boot ---------- */
   function boot() {
     safe('whatsapp', initWhatsApp);
@@ -976,6 +1069,7 @@
       safe('nav', initNav);
       safe('chrome', initChrome);
       safe('showing', () => initShowing(null));
+      safe('preview', initPreviewHooks);
       return;
     }
 
@@ -999,6 +1093,7 @@
     safe('chrome', initChrome);
     safe('cursor', initCursor);
     safe('magnetic', initMagnetic);
+    safe('preview', initPreviewHooks);
 
     if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
     addEventListener('load', () => ScrollTrigger.refresh());

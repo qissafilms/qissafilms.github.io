@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en"{{#preview}} data-preview{{/preview}}>
+<head>
+<meta charset="utf-8">
+{{#preview}}<base href="{{previewBase}}">{{/preview}}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{site.title}}</title>
+<meta name="description" content="{{site.description}}">
+<meta name="theme-color" content="{{site.themeColor}}">
+<meta name="qissa-build" content="{{build}}">
+<link rel="canonical" href="{{siteUrl}}">
+
+<!-- Share preview (WhatsApp / Instagram / Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{brand.name}}">
+<meta property="og:title" content="{{site.shareTitle}}">
+<meta property="og:description" content="{{site.shareDescription}}">
+<meta property="og:url" content="{{siteUrl}}">
+<meta property="og:image" content="{{shareImageUrl}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{site.shareTitle}}">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{site.shareImage}}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+<!-- Urdu Nastaliq, subset to just the letters of the Urdu name -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap&text={{urduFontText}}">
+
+<link rel="preload" as="image" href="{{hero.image.src}}"{{#hero.image.hasSm}} imagesrcset="{{hero.image.srcSm}} {{hero.image.smWidth}}w, {{hero.image.src}} {{hero.image.width}}w" imagesizes="100vw"{{/hero.image.hasSm}}>
+<link rel="stylesheet" href="style.css?v={{build}}">
+<style id="qissa-theme">{{{themeCss}}}</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{#features.loader}}
+<!-- ============ PRELOADER — film countdown leader ============ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__frame">
+    <div class="loader__sweep"></div>
+    <svg class="loader__rings" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="76"/><line x1="0" y1="100" x2="200" y2="100"/><line x1="100" y1="0" x2="100" y2="200"/></svg>
+    <span class="loader__num">3</span>
+  </div>
+  <p class="loader__caption">{{loader.caption}}</p>
+</div>
+{{/features.loader}}
+
+<!-- ============ GLOBAL LAYERS ============ -->
+{{#features.grain}}
+<div class="grain" aria-hidden="true"></div>
+{{/features.grain}}
+{{#features.letterbox}}
+<div class="bars" aria-hidden="true"><span class="bars__top"></span><span class="bars__bottom"></span></div>
+{{/features.letterbox}}
+<div class="progress" aria-hidden="true"><span></span></div>
+{{#features.cursor}}
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring"><span class="cursor__circle"></span><span class="cursor__label"></span></div>
+  <div class="cursor__dot"></div>
+</div>
+{{/features.cursor}}
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <a href="#top" class="nav__logo" aria-label="{{brand.name}}, back to the opening scene">
+    <span class="nav__urdu" lang="ur" dir="rtl">{{brand.urdu}}</span>
+    <span class="nav__word">{{brand.name}}</span>
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    {{#sections.showing}}<a href="#films">{{nav.films}}</a>{{/sections.showing}}
+    {{#sections.story}}<a href="#story">{{nav.story}}</a>{{/sections.story}}
+    {{#sections.packages}}<a href="#packages">{{nav.packages}}</a>{{/sections.packages}}
+  </nav>
+  <a class="btn btn--red btn--sm nav__cta" data-wa="general" data-cursor="book" href="{{waBase}}" target="_blank" rel="noopener">{{nav.cta}}</a>
+  <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span class="sr-only">Menu</span>
+  </button>
+</header>
+
+<div class="menu" id="menu">
+  <p class="label label--light">{{nav.menuLabel}}</p>
+  {{#sections.showing}}<a href="#films">{{nav.films}}</a>{{/sections.showing}}
+  {{#sections.story}}<a href="#story">{{nav.menuStory}}</a>{{/sections.story}}
+  {{#sections.packages}}<a href="#packages">{{nav.packages}}</a>{{/sections.packages}}
+  {{#sections.credits}}<a href="#book">{{nav.book}}</a>{{/sections.credits}}
+  <a class="btn btn--ivory" data-wa="general" href="{{waBase}}" target="_blank" rel="noopener">{{nav.cta}}</a>
+</div>
+
+<main id="main">
+
+  <!-- ============ 02 HERO — SCENE 1: THE CURTAIN RISES ============ -->
+  <section class="hero" id="top" data-bg="dark">
+    <div class="hero__stage">
+      <img class="hero__img"
+           src="{{hero.image.src}}"{{#hero.image.hasSm}}
+           srcset="{{hero.image.srcSm}} {{hero.image.smWidth}}w, {{hero.image.src}} {{hero.image.width}}w"{{/hero.image.hasSm}}
+           sizes="100vw" width="{{hero.image.width}}" height="{{hero.image.height}}" fetchpriority="high"
+           alt="{{hero.image.alt}}">
+      <div class="hero__shade"></div>
+    </div>
+
+    <canvas class="hero__curtain" aria-hidden="true"></canvas>
+
+    <div class="hero__card" aria-hidden="true">
+      <div class="titlecard titlecard--paper">
+        <span class="titlecard__small">{{hero.cardSmall}}</span>
+        <span class="titlecard__big">{{hero.cardBig}}</span>
+      </div>
+      <span class="hero__hint">{{hero.hint}}</span>
+    </div>
+
+    <div class="hero__content">
+      <p class="eyebrow hero__eyebrow">{{~hero.eyebrow}}</p>
+      <h1 class="hero__title" data-split>
+        <span class="line">{{~hero.line1}}</span>
+        {{#hero.line2}}<span class="line">{{~hero.line2}}</span>{{/hero.line2}}
+      </h1>
+      <div class="hero__foot">
+        <p class="hero__sub">{{~hero.sub}}</p>
+        <div class="hero__ctas">
+          <a class="btn btn--red magnetic" data-wa="general" data-cursor="book" href="{{waBase}}" target="_blank" rel="noopener">
+            {{hero.cta}}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          {{#showCta2}}
+          <a class="btn btn--ghost" href="#films">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            {{hero.cta2}}
+          </a>
+          {{/showCta2}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{#sections.stats}}
+  <!-- ============ 03 STATS STRIP ============ -->
+  <section class="stats" aria-label="{{stats.label}}" data-bg="dark">
+    <div class="stats__track">
+      <ul class="stats__list">
+        {{#stats.items}}
+        <li><b{{#count}} data-count="{{count}}"{{/count}}{{#suffix}} data-suffix="{{suffix}}"{{/suffix}}>{{value}}</b><span>{{text}}</span></li>
+        {{/stats.items}}
+      </ul>
+      <ul class="stats__list" aria-hidden="true">
+        {{#stats.items}}
+        <li><b{{#count}} data-count="{{count}}"{{/count}}{{#suffix}} data-suffix="{{suffix}}"{{/suffix}}>{{value}}</b><span>{{text}}</span></li>
+        {{/stats.items}}
+      </ul>
+    </div>
+  </section>
+  {{/sections.stats}}
+
+  {{#sections.mission}}
+  <!-- ============ 04 MISSION ============ -->
+  <section class="mission" id="mission" data-bg="light">
+    <span class="mission__urdu" lang="ur" dir="rtl" aria-hidden="true">{{brand.urdu}}</span>
+    <div class="mission__inner">
+      <p class="label" data-reveal>{{~mission.label}}</p>
+      <h2 class="manifesto" data-words>{{~mission.manifesto}}</h2>
+
+      <div class="definition" data-reveal>
+        <p class="definition__word">{{mission.word}} <span lang="ur" dir="rtl">{{brand.urdu}}</span></p>
+        <p class="definition__pos">{{mission.pos}}</p>
+        <ol>
+          {{#mission.meanings}}
+          <li>{{.}}</li>
+          {{/mission.meanings}}
+        </ol>
+      </div>
+
+      <p class="mission__line" data-reveal>{{~mission.line}}</p>
+    </div>
+  </section>
+  {{/sections.mission}}
+
+  {{#sections.act2}}
+  <!-- ============ ACT II DIVIDER ============ -->
+  <section class="act act--mustard" aria-label="{{act2.aria}}" data-bg="light">
+    <div class="act__wipe" aria-hidden="true"></div>
+    <div class="titlecard titlecard--act">
+      <span class="titlecard__small">{{act2.small}}</span>
+      <span class="titlecard__big" data-split>{{act2.big}}</span>
+    </div>
+  </section>
+  {{/sections.act2}}
+
+  {{#sections.pillars}}
+  <!-- ============ 05 THREE PILLARS ============ -->
+  <section class="pillars" id="craft" data-bg="light">
+    <header class="section-head">
+      <p class="label" data-reveal>{{~pillars.label}}</p>
+      <h2 class="h2" data-split>{{~pillars.title}}</h2>
+    </header>
+
+    <div class="pillars__stack">
+      {{#pillars.items}}
+      <article class="pillar pillar--{{color}}" style="--i:{{@index}}">
+        <div class="pillar__text">
+          <p class="pillar__scene">{{scene}}</p>
+          <h3>{{title}}</h3>
+          <p>{{~text}}</p>
+        </div>
+        <div class="pillar__art" aria-hidden="true">
+          {{#isClapper}}
+          <svg viewBox="0 0 400 360" class="art art--clap">
+            <defs><clipPath id="barClip"><rect x="80" y="122" width="240" height="30"/></clipPath><clipPath id="armClip"><rect x="80" y="88" width="240" height="30"/></clipPath></defs>
+            <g stroke="#14100D" stroke-width="4" stroke-linejoin="round">
+              <rect x="80" y="152" width="240" height="172" fill="#F5EDE0"/>
+              <rect x="80" y="122" width="240" height="30" fill="#14100D"/>
+              <g clip-path="url(#barClip)" fill="#F5EDE0" stroke="none">
+                <polygon points="92,122 116,122 140,152 116,152"/><polygon points="140,122 164,122 188,152 164,152"/><polygon points="188,122 212,122 236,152 212,152"/><polygon points="236,122 260,122 284,152 260,152"/><polygon points="284,122 308,122 332,152 308,152"/>
+              </g>
+              <g class="clap-arm" transform="rotate(-16 80 118)">
+                <rect x="80" y="88" width="240" height="30" fill="#14100D"/>
+                <g clip-path="url(#armClip)" fill="#F5EDE0" stroke="none">
+                  <polygon points="116,88 140,88 116,118 92,118"/><polygon points="164,88 188,88 164,118 140,118"/><polygon points="212,88 236,88 212,118 188,118"/><polygon points="260,88 284,88 260,118 236,118"/><polygon points="308,88 332,88 308,118 284,118"/>
+                </g>
+              </g>
+              <line x1="80" y1="208" x2="320" y2="208"/><line x1="200" y1="208" x2="200" y2="266"/><line x1="80" y1="266" x2="320" y2="266"/>
+              <circle cx="80" cy="120" r="6" fill="#C8281E"/>
+            </g>
+            <g fill="#14100D" text-anchor="middle">
+              <text x="200" y="188" font-family="Jost, sans-serif" font-weight="600" font-size="17" letter-spacing="5">{{brandUpper}}</text>
+              <text x="140" y="228" font-family="Jost, sans-serif" font-weight="500" font-size="10" letter-spacing="3">SCENE</text>
+              <text x="260" y="228" font-family="Jost, sans-serif" font-weight="500" font-size="10" letter-spacing="3">TAKE</text>
+              <text x="140" y="256" font-family="Instrument Serif, serif" font-size="26">{{@num2}}</text>
+              <text x="260" y="256" font-family="Instrument Serif, serif" font-size="26">1</text>
+              <text x="200" y="288" font-family="Jost, sans-serif" font-weight="500" font-size="10" letter-spacing="3">STARRING</text>
+              <text x="200" y="314" font-family="Instrument Serif, serif" font-style="italic" font-size="24" fill="#C8281E">You Two</text>
+            </g>
+          </svg>
+          {{/isClapper}}
+          {{#isChairs}}
+          <svg viewBox="0 0 400 360" class="art art--chairs">
+            <path d="M150 128 H250 L336 332 H64 Z" fill="#F5EDE0" opacity=".38" class="lamp-light"/>
+            <g class="lamp">
+              <line x1="200" y1="0" x2="200" y2="90" stroke="#14100D" stroke-width="3"/>
+              <path d="M174 90 H226 L250 128 H150 Z" fill="#C8281E" stroke="#14100D" stroke-width="4" stroke-linejoin="round"/>
+              <ellipse cx="200" cy="131" rx="11" ry="5" fill="#F5EDE0" stroke="#14100D" stroke-width="2"/>
+            </g>
+            <line x1="28" y1="332" x2="372" y2="332" stroke="#14100D" stroke-width="4" stroke-linecap="round"/>
+            <g stroke="#14100D" stroke-width="3" stroke-linejoin="round">
+              <rect x="164" y="250" width="72" height="9" fill="#6E3B22"/>
+              <rect x="196" y="259" width="8" height="66" fill="#14100D"/>
+              <rect x="180" y="324" width="40" height="6" fill="#14100D"/>
+              <path d="M180 234 h14 v16 h-14z" fill="#F5EDE0"/><path d="M206 234 h14 v16 h-14z" fill="#F5EDE0"/>
+            </g>
+            <g fill="#8E1B1B" stroke="#14100D" stroke-width="4" stroke-linejoin="round">
+              <rect x="74" y="180" width="14" height="152"/>
+              <rect x="74" y="262" width="76" height="14"/>
+              <rect x="136" y="276" width="14" height="56"/>
+              <rect x="74" y="196" width="14" height="44" fill="#D9A23A"/>
+            </g>
+            <g fill="#8E1B1B" stroke="#14100D" stroke-width="4" stroke-linejoin="round" transform="translate(400 0) scale(-1 1)">
+              <rect x="74" y="180" width="14" height="152"/>
+              <rect x="74" y="262" width="76" height="14"/>
+              <rect x="136" y="276" width="14" height="56"/>
+              <rect x="74" y="196" width="14" height="44" fill="#D9A23A"/>
+            </g>
+          </svg>
+          {{/isChairs}}
+          {{#isCamera}}
+          <svg viewBox="0 0 400 360" class="art art--camera">
+            <g stroke="#F5EDE0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+              <g class="reel">
+                <circle cx="150" cy="92" r="46" fill="#14100D"/>
+                <circle cx="150" cy="92" r="7" fill="#F5EDE0"/>
+                <circle cx="150" cy="66" r="10" fill="#8E1B1B"/><circle cx="127" cy="105" r="10" fill="#8E1B1B"/><circle cx="173" cy="105" r="10" fill="#8E1B1B"/>
+              </g>
+              <g class="reel">
+                <circle cx="250" cy="92" r="46" fill="#14100D"/>
+                <circle cx="250" cy="92" r="7" fill="#F5EDE0"/>
+                <circle cx="250" cy="66" r="10" fill="#8E1B1B"/><circle cx="227" cy="105" r="10" fill="#8E1B1B"/><circle cx="273" cy="105" r="10" fill="#8E1B1B"/>
+              </g>
+              <rect x="116" y="140" width="168" height="106" rx="8" fill="#D9A23A"/>
+              <rect x="138" y="152" width="34" height="14" rx="3" fill="#14100D"/>
+              <circle cx="200" cy="194" r="36" fill="#14100D"/>
+              <circle cx="200" cy="194" r="20" fill="none" stroke-width="3"/>
+              <circle cx="191" cy="185" r="5" fill="#F5EDE0" stroke="none"/>
+              <rect x="180" y="246" width="40" height="16" fill="#14100D"/>
+              <path d="M200 262 L128 346 M200 262 L272 346 M200 262 V350" fill="none"/>
+            </g>
+            <circle cx="262" cy="159" r="6" fill="#C8281E" class="rec"/>
+          </svg>
+          {{/isCamera}}
+        </div>
+        <span class="pillar__num" aria-hidden="true">{{@num2}}</span>
+      </article>
+      {{/pillars.items}}
+    </div>
+  </section>
+  {{/sections.pillars}}
+
+  {{#sections.story}}
+  <!-- ============ 06 STORY — THE ORIGIN STORY ============ -->
+  <section class="story" id="story" data-bg="light">
+    <div class="story__pin">
+      <p class="label story__label">{{~story.label}}</p>
+
+      <div class="story__chapters">
+        {{#story.chapters}}
+        <article class="chapter" data-bg="{{bg}}" data-fg="{{fg}}" style="--cbg:{{bg}};--cfg:{{fg}}">
+          <div class="chapter__inner">
+            <figure class="chapter__img"><img src="{{image.src}}" width="{{image.width}}" height="{{image.height}}" loading="lazy" decoding="async" alt="{{image.alt}}"></figure>
+            <div class="chapter__card">
+              <span class="chapter__kicker">{{story.kicker}}</span>
+              <span class="chapter__num">{{@roman}}</span>
+              <h3 class="chapter__title">{{title}}</h3>
+              <p>{{~text}}</p>
+            </div>
+          </div>
+        </article>
+        {{/story.chapters}}
+      </div>
+
+      <div class="story__nav" aria-hidden="true">
+        {{#story.chapters}}<span{{#@first}} class="is-active"{{/@first}}>{{@roman}}</span>{{/story.chapters}}
+        <i class="story__bar"><b></b></i>
+      </div>
+    </div>
+  </section>
+  {{/sections.story}}
+
+  {{#sections.showing}}
+  <!-- ============ 07 NOW SHOWING — SCENE 2: THE PROJECTION ROOM ============ -->
+  <section class="showing" id="films" data-bg="dark">
+    <div class="showing__pin">
+      <div class="showing__beam" aria-hidden="true"></div>
+      {{#features.dust}}<canvas class="showing__dust" aria-hidden="true"></canvas>{{/features.dust}}
+
+      <header class="showing__head">
+        <p class="label label--light">{{~showing.label}}</p>
+        <h2 class="showing__title">{{~showing.title}}</h2>
+      </header>
+
+      <div class="screen">
+        <canvas class="screen__seq" role="img" aria-label="{{showing.seqAlt}}"></canvas>
+        <video class="screen__video" muted loop playsinline preload="none" poster="{{showing.loop.poster}}" aria-label="{{showing.loop.alt}}">
+          {{#showing.loop.src}}<source src="{{showing.loop.src}}" type="video/mp4">{{/showing.loop.src}}
+        </video>
+        <button class="screen__play" type="button" data-film data-cursor="play">
+          <span class="screen__play-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          {{showing.playLabel}}
+        </button>
+      </div>
+
+      <p class="showing__meta">{{~showing.meta}}</p>
+    </div>
+  </section>
+  {{/sections.showing}}
+
+  {{#sections.strip}}
+  <!-- ============ 08 FEATURED — FILM STRIP ============ -->
+  <section class="strip" id="archive" data-bg="dark">
+    <div class="strip__pin">
+      <header class="strip__head">
+        <div>
+          <p class="label label--light">{{~strip.label}}</p>
+          <h2 class="h2" data-split>{{~strip.title}}</h2>
+        </div>
+        <p class="strip__note">{{~strip.note}}</p>
+      </header>
+
+      <div class="strip__viewport">
+        <div class="strip__track">
+          {{#strip.frames}}
+          <figure class="frame" data-film data-cursor="play" tabindex="0" role="button" aria-label="Play the film: {{title}}">
+            <div class="frame__img"><img {{#image.hasSm}}src="{{image.srcSm}}" srcset="{{image.srcSm}} {{image.smWidth}}w, {{image.src}} {{image.width}}w" sizes="(min-width:768px) 50vw, 85vw" width="{{image.smWidth}}" height="{{image.smHeight}}"{{/image.hasSm}}{{^image.hasSm}}src="{{image.src}}" width="{{image.width}}" height="{{image.height}}"{{/image.hasSm}} loading="lazy" decoding="async" alt="{{image.alt}}"></div>
+            <figcaption><span>{{strip.sceneLabel}} {{@num2}}</span>{{title}}</figcaption>
+          </figure>
+          {{/strip.frames}}
+          <a class="frame frame--end" data-wa="general" data-cursor="book" href="{{waBase}}" target="_blank" rel="noopener">
+            <span class="frame--end__inner">
+              <span class="label">{{strip.sceneLabel}} {{stripEndNum}}</span>
+              <span class="frame--end__title">{{~strip.endTitle}}</span>
+              <span class="frame--end__cta">{{strip.endCta}}</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{/sections.strip}}
+
+  {{#sections.act3}}
+  <!-- ============ ACT III DIVIDER ============ -->
+  <section class="act act--velvet" aria-label="{{act3.aria}}" data-bg="dark">
+    <div class="act__wipe" aria-hidden="true"></div>
+    <div class="titlecard titlecard--act">
+      <span class="titlecard__small">{{act3.small}}</span>
+      <span class="titlecard__big" data-split>{{act3.big}}</span>
+    </div>
+  </section>
+  {{/sections.act3}}
+
+  {{#sections.packages}}
+  <!-- ============ 09 PACKAGES — THE PROGRAMME ============ -->
+  <section class="packages" id="packages" data-bg="light">
+    <header class="section-head">
+      <p class="label" data-reveal>{{~packages.label}}</p>
+      <h2 class="h2" data-split>{{~packages.title}}</h2>
+      <p class="lead" data-reveal>{{~packages.lead}}</p>
+    </header>
+
+    <div class="tickets">
+      {{#packages.tickets}}
+      <article class="ticket{{cls}}" data-tilt data-reveal>
+        {{#badge}}<span class="ticket__badge">{{badge}}</span>{{/badge}}
+        <div class="ticket__main">
+          <p class="ticket__kicker">{{packages.ticketWord}} {{@num2}} <i>·</i> {{name}}</p>
+          <h3>{{title}}</h3>
+          <p class="ticket__desc">{{~desc}}</p>
+          {{#hasTiers}}
+          <div class="tiers" role="radiogroup" aria-label="{{tiersLabel}}" data-key="{{key}}">
+            {{#tiers}}
+            <button type="button" role="radio" aria-checked="{{checked}}" data-tier="{{@index}}">{{button}}</button>
+            {{/tiers}}
+          </div>
+          {{/hasTiers}}
+          <ul>
+            {{#features}}
+            <li>{{.}}</li>
+            {{/features}}
+          </ul>
+          {{#hasTiers}}<p class="ticket__price"><small class="tier-label">{{tier0.label}}</small> <span>{{packages.currency}} <span class="price-roll" aria-live="polite">{{tier0.price}}</span></span></p>{{/hasTiers}}
+          {{^hasTiers}}<p class="ticket__price">{{#priceLabel}}<small>{{priceLabel}}</small> {{/priceLabel}}<span>{{packages.currency}} {{price}}</span></p>{{/hasTiers}}
+          <a class="btn {{btnCls}}" data-wa="{{key}}" data-cursor="book" href="{{waBase}}" target="_blank" rel="noopener">{{button}}</a>
+        </div>
+        <div class="ticket__stub"><span>{{packages.stubLabel}}</span><b>No. {{@num3}}</b></div>
+        <span class="ticket__sheen" aria-hidden="true"></span>
+      </article>
+      {{/packages.tickets}}
+    </div>
+
+    {{#sections.steps}}
+    <!-- How booking works -->
+    <div class="steps">
+      {{#steps.items}}
+      <div class="step" data-reveal>
+        <span class="step__num">{{@num}}</span>
+        <h3>{{title}}</h3>
+        <p>{{~text}}</p>
+      </div>
+      {{/steps.items}}
+    </div>
+    {{/sections.steps}}
+  </section>
+  {{/sections.packages}}
+
+  {{#sections.credits}}
+  <!-- ============ 11 FINAL CTA — SCENE 3: THE END CREDITS ============ -->
+  <section class="credits" id="book" data-bg="dark">
+    <div class="credits__pin">
+      <div class="credits__roll">
+        <p class="credits__intro">{{credits.intro}}</p>
+        <dl>
+          {{#credits.items}}
+          <div><dt>{{role}}</dt><dd>{{~name}}</dd></div>
+          {{/credits.items}}
+        </dl>
+      </div>
+
+      <div class="credits__final">
+        <h2 class="credits__title" data-split-credits>{{~credits.title}}</h2>
+        <div class="admit">
+          <div class="admit__main">
+            <p class="admit__kicker">{{~credits.admitKicker}}</p>
+            <p class="admit__title">{{~credits.admitTitle}}</p>
+            <a class="btn btn--ink btn--lg magnetic" data-wa="general" data-cursor="book" href="{{waBase}}" target="_blank" rel="noopener">
+              {{credits.button}}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <p class="admit__note">{{~credits.note}}</p>
+          </div>
+          <div class="admit__stub" aria-hidden="true"><span>No.</span><b>{{credits.stub}}</b><span>{{packages.stubLabel}}</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{/sections.credits}}
+</main>
+
+<!-- ============ 12 FOOTER ============ -->
+<footer class="footer" data-bg="dark">
+  <div class="footer__top">
+    <div class="footer__col">
+      <p class="label label--light">{{footer.navLabel}}</p>
+      {{#sections.showing}}<a href="#films">{{nav.films}}</a>{{/sections.showing}}
+      {{#sections.story}}<a href="#story">{{nav.story}}</a>{{/sections.story}}
+      {{#sections.packages}}<a href="#packages">{{nav.packages}}</a>{{/sections.packages}}
+      {{#sections.credits}}<a href="#book">{{nav.book}}</a>{{/sections.credits}}
+    </div>
+    <div class="footer__col">
+      <p class="label label--light">{{footer.contactLabel}}</p>
+      <a data-wa="general" href="{{waBase}}" target="_blank" rel="noopener">WhatsApp · {{contact.whatsappDisplay}}</a>
+      {{#contact.instagramUrl}}<a href="{{contact.instagramUrl}}" target="_blank" rel="noopener">Instagram · {{contact.instagramHandle}}</a>{{/contact.instagramUrl}}
+    </div>
+    <div class="footer__col">
+      <p class="label label--light">{{footer.locationLabel}}</p>
+      <p>{{contact.location}}</p>
+    </div>
+  </div>
+
+  <div class="footer__mark">
+    <span class="footer__word" data-split>{{brand.name}}</span>
+    <span class="footer__urdu" lang="ur" dir="rtl" aria-hidden="true">{{brand.urdu}}</span>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© {{year}} {{brand.name}}</span>
+    <span><em>{{brand.tagline}}</em></span>
+    <a href="#top">{{footer.backToTop}}</a>
+  </div>
+</footer>
+
+{{#features.floatingWhatsapp}}
+<!-- Floating WhatsApp -->
+<div class="wa-float">
+  <a class="wa-float__btn magnetic" data-wa="general" data-cursor="book" href="{{waBase}}" target="_blank" rel="noopener" aria-label="{{nav.cta}}">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+    <span>{{nav.cta}}</span>
+  </a>
+</div>
+{{/features.floatingWhatsapp}}
+
+<!-- Film lightbox -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="{{filmAria}}" hidden>
+  <button class="lightbox__close" type="button" aria-label="Close the film">{{film.closeLabel}} <span aria-hidden="true">✕</span></button>
+  <div class="lightbox__frame">
+    <video controls playsinline preload="none" poster="{{film.poster}}">
+      <source src="{{film.src}}" type="video/mp4">
+    </video>
+  </div>
+  <p class="lightbox__caption">{{~film.caption}}</p>
+</div>
+
+<script type="application/json" id="qissa-config">{{{configJson}}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
+<script defer src="script.js?v={{build}}"></script>
+</body>
+</html>

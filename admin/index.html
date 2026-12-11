@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Qissa Films · Studio</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gulzar&text=%D9%82%D8%B5%DB%81&display=swap">
+<link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+
+<!-- ============ SIGN-IN ============ -->
+<section class="gate" id="gate" hidden>
+  <div class="gate__card">
+    <p class="gate__logo"><span lang="ur" dir="rtl">قصہ</span> Qissa Films</p>
+    <h1 class="gate__title">The <em>Studio.</em></h1>
+    <p class="gate__lead">Edit every word, photo, film and price on your website, then publish it live in about a minute.</p>
+
+    <form class="gate__form" id="signin" autocomplete="off">
+      <label class="field__label" for="tokenInput">Your GitHub key</label>
+      <input class="input" id="tokenInput" type="password" placeholder="github_pat_…" spellcheck="false" autocapitalize="off" required>
+      <label class="check"><input type="checkbox" id="rememberInput"> <span>Keep me signed in on this device</span></label>
+      <p class="gate__error" id="signinError" role="alert" hidden></p>
+      <button class="btn btn--red btn--block" type="submit" id="signinBtn">Sign in</button>
+      <button class="btn btn--ghost btn--block" type="button" id="exploreBtn">Look around first (no publishing)</button>
+    </form>
+
+    <details class="gate__help">
+      <summary>First time? Make your key (2 minutes)</summary>
+      <ol>
+        <li>Open <a id="tokenLink" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub's key page</a> while signed in as <b id="ownerName">qissafilms</b>. The name, expiry and permission are filled in for you.</li>
+        <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b id="repoName">qissafilms.github.io</b>.</li>
+        <li>Under <b>Permissions</b>, check that <b>Contents</b> says <b>Read and write</b>.</li>
+        <li>Click <b>Generate token</b>, copy it, and paste it above.</li>
+      </ol>
+      <p class="muted">The key only works on your website's files. It's stored on this device only and never sent anywhere except GitHub.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<div class="shell" id="shell" hidden>
+  <header class="top">
+    <button class="top__menu" id="menuBtn" type="button" aria-label="Sections" aria-expanded="false"><span></span><span></span></button>
+    <a class="top__brand" href="#" data-go="home"><span lang="ur" dir="rtl">قصہ</span> <b>Studio</b></a>
+    <span class="pill" id="statusPill">Loading…</span>
+    <div class="top__actions">
+      <button class="icon-btn" id="undoBtn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="icon-btn" id="redoBtn" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <a class="btn btn--ghost btn--sm hide-sm" id="viewSiteBtn" href="../" target="_blank" rel="noopener">View site ↗</a>
+      <button class="btn btn--red btn--sm" id="publishBtn" type="button">Publish</button>
+    </div>
+  </header>
+
+  <nav class="side" id="side" aria-label="Sections"></nav>
+
+  <main class="editor" id="editor">
+    <div class="panel" id="panel"></div>
+  </main>
+
+  <aside class="preview" id="preview" aria-label="Live preview">
+    <div class="preview__bar">
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-device="phone" aria-pressed="false">Phone</button>
+      </div>
+      <span class="preview__note" id="previewNote">Live preview</span>
+      <button class="icon-btn" id="reloadPreview" type="button" title="Reload preview" aria-label="Reload preview"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+    </div>
+    <div class="preview__stage" id="stage">
+      <div class="preview__device" id="device">
+        <iframe id="frameA" title="Live preview of your website" tabindex="-1"></iframe>
+        <iframe id="frameB" title="Live preview of your website" tabindex="-1" class="is-back"></iframe>
+      </div>
+    </div>
+  </aside>
+
+  <nav class="tabs" aria-label="Edit or preview">
+    <button type="button" data-tab="edit" aria-pressed="true">Edit</button>
+    <button type="button" data-tab="preview" aria-pressed="false">Preview</button>
+  </nav>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" type="button" id="modalClose" aria-label="Close">✕</button>
+    <h2 class="modal__title" id="modalTitle"></h2>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="boot" id="boot"><span class="boot__dot"></span> Opening the studio…</div>
+
+<script src="render.js?v=1"></script>
+<script src="admin.js?v=1"></script>
+</body>
+</html>
